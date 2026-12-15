@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does $R_2^3(D(19,19))=40$ hold?",
+      "id": "fixed-ramsey-equality",
+      "lean_fragment": "∀ coloring : SimpleGraph.TopEdgeLabeling (Fin 40) (Fin 3),\n    ∃ (omitted : Fin 3) (copy : (Bool ⊕ (Fin 19 ⊕ Fin 19)) ≃ Fin 40),\n      tree.map copy.toEmbedding ≤ (coloring.labelGraph omitted)ᶜ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The double star $D(19,19)$ has two adjacent centres and nineteen distinct pendant leaves at each centre.",
+      "id": "balanced-double-star",
+      "lean_fragment": "let tree : SimpleGraph (Bool ⊕ (Fin 19 ⊕ Fin 19)) :=\n    { Adj := fun u v =>\n        match u, v with\n        | .inl b, .inl d => b ≠ d\n        | .inl b, .inr (.inl _) | .inr (.inl _), .inl b => b = false\n        | .inl b, .inr (.inr _) | .inr (.inr _), .inl b => b = true\n        | .inr _, .inr _ => False",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A three-colouring assigns one of three available colours to each unordered pair of distinct vertices of the complete graph. A colour may be unused.",
+      "id": "complete-three-colouring",
+      "lean_fragment": "∀ coloring : SimpleGraph.TopEdgeLabeling (Fin 40) (Fin 3),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is a copy of $D(19,19)$",
+      "id": "spanning-copy",
+      "lean_fragment": "(copy : (Bool ⊕ (Fin 19 ⊕ Fin 19)) ≃ Fin 40)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a colour that is absent from every edge of that copy.",
+      "id": "omitted-colour",
+      "lean_fragment": "∃ (omitted : Fin 3) (copy : (Bool ⊕ (Fin 19 ⊕ Fin 19)) ≃ Fin 40),\n      tree.map copy.toEmbedding ≤ (coloring.labelGraph omitted)ᶜ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A copy is an ordinary subgraph and may have extra host edges among its vertices.",
+      "id": "ordinary-subgraph",
+      "lean_fragment": "tree.map copy.toEmbedding ≤ (coloring.labelGraph omitted)ᶜ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Since the tree has forty vertices, the number is at least $40$.",
+      "id": "tree-order-lower-bound",
+      "lean_fragment": "(copy : (Bool ⊕ (Fin 19 ⊕ Fin 19)) ≃ Fin 40)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$R_2^3(D(19,19))=40$ 是否成立？请证明或否证以下等价命题。对于完全图 $K_{40}$ 的每一种边三染色，都存在一个 $D(19,19)$ 副本和一种颜色，使该副本的所有边都避开这种颜色。",
+      "id": "chinese-forcing-statement",
+      "lean_fragment": "∀ coloring : SimpleGraph.TopEdgeLabeling (Fin 40) (Fin 3),\n    ∃ (omitted : Fin 3) (copy : (Bool ⊕ (Fin 19 ⊕ Fin 19)) ≃ Fin 40),\n      tree.map copy.toEmbedding ≤ (coloring.labelGraph omitted)ᶜ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-44672186745e64ccefe768bfe4658838239dc98a",
+  "reading": {
+    "en": {
+      "contribution": "The frozen statement asks for a copy and a colour for each colouring of the complete graph on forty vertices. The copy uses all forty vertices, and the centre edge and all thirty-eight leaf edges must avoid the same colour. Forty is the smallest host order that can fit the tree, so this is equivalent to asking whether the Ramsey number is forty.",
+      "credit": "Amir Khamseh and Mohammad Hassan Safareh posed the question in the second sentence of Problem 9.1. Trureturing’s construction gives a negative answer at nineteen leaves per centre. Its colouring on forty-two vertices also shows that the Ramsey number is at least forty-three.",
+      "motivation": "Khamseh and Safareh ask which of the remaining balanced double stars have Ramsey number equal to their number of vertices. With two centres and nineteen leaves at each centre, the question is whether every edge colouring of the complete graph on forty vertices contains a copy whose edges miss one of the three available colours.",
+      "statement": "Does $R_2^3(D(19,19))=40$ hold? Prove or disprove the equivalent assertion that for every three-colouring of the edges of $K_{40}$ there is a copy of $D(19,19)$ and a colour that is absent from every edge of that copy.",
+      "title": "Ramsey equality for the balanced double star with nineteen leaves at each centre"
+    },
+    "zh": {
+      "contribution": "冻结命题要求对四十阶完全图的每种边三染色选出一个副本和一种颜色。副本用尽四十个顶点，中心边和全部三十八条叶边都须避开所选的颜色。能容纳这棵树的宿主至少要有四十个顶点，因此这个强迫性质等价于拉姆齐数等于四十。",
+      "credit": "Amir Khamseh 和 Mohammad Hassan Safareh 在问题九点一的第二句提出这个问题。Trureturing 的构造在每侧十九叶时给出否定答案，四十二阶的反例还表明拉姆齐数至少为四十三。",
+      "motivation": "Khamseh 和 Safareh 问，剩余的平衡双星中哪些避色拉姆齐数恰等于树的顶点数。每侧十九叶时，连同两个中心共有四十个顶点，因此要问四十阶完全图的每种边三染色是否都含有一个避开至少一种颜色的副本。",
+      "statement": "$R_2^3(D(19,19))=40$ 是否成立？请证明或否证以下等价命题。对于完全图 $K_{40}$ 的每一种边三染色，都存在一个 $D(19,19)$ 副本和一种颜色，使该副本的所有边都避开这种颜色。",
+      "title": "两侧各十九叶的平衡双星是否达到拉姆齐数的树阶下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-032615-27FC-NineteenLeafDoubleStarRamseyEquality",
+  "review_scope": {
+    "boundary_cases": "K₃₉ 及更小的宿主容不下四十个不同的树顶点。K₄₀ 的副本用尽所有宿主顶点。K₄₂ 的普通副本若存在可以留下两个宿主顶点，故该阶的无副本结论需要排除普通嵌入。单色染色和只使用两色的染色均在全称范围内。19 在原文列出的第二段参数范围内，15 被明确排除。",
+    "correspondence": {
+      "conclusion": "对于每个边三染色，要求选出一个普通 $D(19,19)$ 副本和一种颜色，使中心边及三十八条叶边都避开该色。这个全称强迫断言与 $R_2^3(D(19,19))=40$ 等价。https://arxiv.org/pdf/2612.18292v1#page=1 https://arxiv.org/pdf/2612.18292v1#page=7",
+      "correspondence": "README 第 5、28 行分别逐字对应登记的英文和中文题面，第 13 行逐字对应登记的英文假设，中文登记中的假设保留同一含义。Target 第 4–15 行构造四十顶点的双星，第 16 行先量化所有边三染色，第 17–18 行再选一个双射和一种颜色，令每条树边的像都落入该色子图的补图。树和宿主同阶使普通副本的顶点单射成为双射。四十阶的强迫性质给出 Ramsey 上界四十，树的顶点数给出下界四十。 https://github.com/lean4human/L4H-20261215-032615-27FC-NineteenLeafDoubleStarRamseyEquality/blob/44672186745e64ccefe768bfe4658838239dc98a/README.md#L5 https://github.com/lean4human/L4H-20261215-032615-27FC-NineteenLeafDoubleStarRamseyEquality/blob/44672186745e64ccefe768bfe4658838239dc98a/README.md#L13 https://github.com/lean4human/L4H-20261215-032615-27FC-NineteenLeafDoubleStarRamseyEquality/blob/44672186745e64ccefe768bfe4658838239dc98a/README.md#L28",
+      "definitions": "原文的 $R_{t-1}^t(G)$ 是每个 $K_n$ 边 t 染色都含有一个至少缺一色的普通 G 副本的最小 n。对 t=3，允许任意一至两种颜色出现在副本上，也允许整张染色有未用颜色。$D(19,19)$ 由一条中心边及两组各十九条悬挂边组成。https://arxiv.org/pdf/2612.18292v1#page=1",
+      "hypotheses": "固定三种可用颜色、四十个宿主顶点和每侧十九个叶子。染色定义在全部无向边上。副本由顶点单射给出，中心与两侧叶子两两不同。无满射染色或诱导子图条件。https://arxiv.org/pdf/2612.18292v1#page=1",
+      "reviewer": "site-review-t8oNlCAUI8-5NEv3OA6Gp47Gb_Yv4bBEPIwquFc7Edg",
+      "scope": "本席位是 Problem 9.1 第二句的 a=19。第一句问最小严格超额叶数，第二句的其他叶数各有自己的取等判断。Theorem 1.3 处理 a∈{10,15} 或 a≥28。第 8 页 Problem 9.2 讨论比值极限、线性超额及另外的染色参数。Trureturing 的树阶反例定理适用于十九叶，较大宿主的反例还给出具体下界。 https://arxiv.org/pdf/2612.18292v1#page=2 https://arxiv.org/pdf/2612.18292v1#page=7 https://arxiv.org/pdf/2612.18292v1#page=8 https://github.com/the-omega-institute/trureturing/blob/521e2bd77bf159c8600d3ccd9bd2bdc880ad3f1f/D5/S3/Combinatorics/Graph/BalancedDoubleStars/BlowupLowerBound.lean#L120-L154",
+      "source_statement": "Amir Khamseh 和 Mohammad Hassan Safareh，《On (t−1)-chromatic Ramsey number of double stars》，arXiv:2612.18292v1，2026-12-11。论文第 7 页第 9 节 Problem 9.1 第二句，恢复数学排版后为 “Decide whether $R_2^3(D(a,a))=2a+2$ in the remaining balanced cases $2\\le a\\le 9$ and $a\\in\\{11,\\ldots,27\\}\\setminus\\{15\\}$.” 十九属于 11 至 27 且排除 15 的范围，冻结席位取 a=19。 https://arxiv.org/pdf/2612.18292v1#page=7"
+    },
+    "dependencies": "冻结目标导入 Mathlib，使用简单图、完全图边标号、颜色子图、补图、顶点嵌入上的图映射和边包含。Ramsey 等价性依赖原文 Definition 1.1、树阶下界、Corollary 3.2 的有限上界及同阶有限集合的单射是双射。Trureturing 是已有否证的来源。 https://arxiv.org/pdf/2612.18292v1#page=1 https://arxiv.org/pdf/2612.18292v1#page=3 https://github.com/the-omega-institute/trureturing/blob/521e2bd77bf159c8600d3ccd9bd2bdc880ad3f1f/D5/S3/Combinatorics/Graph/BalancedDoubleStars/BlowupLowerBound.lean#L127-L144",
+    "domains": "宿主顶点为 Fin 40，颜色为 Fin 3，对应原文 [3] 的任意重标记。双星顶点为两个 Bool 中心和两个不相交的 Fin 19 叶集。染色的定义域是 K₄₀ 的无序二元顶点集。原文 Ramsey 最小值考察有限宿主阶数。",
+    "nonvacuity": "常值染色是 K₄₀ 上的合法染色。任选树与宿主的双射及一个未用颜色，该染色便满足所求性质。固定 Trureturing 表的膨胀染色也在全称范围内，并在 K₄₀ 上逐一排除两中心和避色的所有选择。",
+    "preparer": "site-publication-44672186745e64ccefe768bfe4658838239dc98a",
+    "reviewer": "site-review-t8oNlCAUI8-5NEv3OA6Gp47Gb_Yv4bBEPIwquFc7Edg",
+    "source_sha256": "55afdc60de0682133ff6fbbc99bd71ea6c58a98c3625287e6464994546efdb89",
+    "target_digest": "78015663a9a6f1313ba9605303b31d912f627e395df720298c5f79b7d51ddcbf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Amir Khamseh",
+      "Mohammad Hassan Safareh"
+    ],
+    "locator": "Page seven, Section Nine, the second sentence of Problem Nine dot One, the case of nineteen leaves at each centre.",
+    "path": "README.md",
+    "prior_credit": "Amir Khamseh and Mohammad Hassan Safareh posed the equality question for the remaining balanced cases. Trureturing’s theorem producing an avoiding colouring at the order of the tree yields a negative answer when specialised to nineteen leaves per centre.\nAmir Khamseh 与 Mohammad Hassan Safareh 提出剩余平衡情形的取等问题。Trureturing 的定理在树阶构造了避免染色，专门化到每侧十九叶便给出否定答案。",
+    "revision": "44672186745e64ccefe768bfe4658838239dc98a",
+    "sha256": "55afdc60de0682133ff6fbbc99bd71ea6c58a98c3625287e6464994546efdb89"
+  },
+  "source_digest": "55afdc60de0682133ff6fbbc99bd71ea6c58a98c3625287e6464994546efdb89",
+  "sources": {
+    "README.md": {
+      "sha256": "55afdc60de0682133ff6fbbc99bd71ea6c58a98c3625287e6464994546efdb89"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let tree : SimpleGraph (Bool ⊕ (Fin 19 ⊕ Fin 19)) :=\n    { Adj := fun u v =>\n        match u, v with\n        | .inl b, .inl d => b ≠ d\n        | .inl b, .inr (.inl _) | .inr (.inl _), .inl b => b = false\n        | .inl b, .inr (.inr _) | .inr (.inr _), .inl b => b = true\n        | .inr _, .inr _ => False\n      symm := ⟨by\n        intro u v\n        rcases u with (u | (u | u)) <;> rcases v with (v | (v | v))\n        all_goals first | exact Ne.symm | exact id⟩\n      loopless := ⟨by rintro (b | (i | i)) <;> simp⟩ }\n  ∀ coloring : SimpleGraph.TopEdgeLabeling (Fin 40) (Fin 3),\n    ∃ (omitted : Fin 3) (copy : (Bool ⊕ (Fin 19 ⊕ Fin 19)) ≃ Fin 40),\n      tree.map copy.toEmbedding ≤ (coloring.labelGraph omitted)ᶜ\n",
+    "state": "preparing",
+    "target_digest": "78015663a9a6f1313ba9605303b31d912f627e395df720298c5f79b7d51ddcbf"
+  },
+  "target_id": "proposition"
+}
