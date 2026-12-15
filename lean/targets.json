@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-032615-27FC-NineteenLeafDoubleStarRamseyEquality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "78015663a9a6f1313ba9605303b31d912f627e395df720298c5f79b7d51ddcbf",
+      "source": {
+        "revision": "9ec941f4b512cbd2c533f9bee845c269a729d6a9",
+        "path": "README.md",
+        "sha256": "b8038023fe714e29036d662ee4055c04481d4d7933feaf5e2905fd6a99935d79",
+        "authors": [
+          "Amir Khamseh",
+          "Mohammad Hassan Safareh"
+        ],
+        "locator": "Page seven, Section Nine, the second sentence of Problem Nine dot One, the case of nineteen leaves at each centre.",
+        "prior_credit": "Amir Khamseh and Mohammad Hassan Safareh posed the equality question for the remaining balanced cases. Trureturing’s theorem producing an avoiding colouring at the order of the tree yields a negative answer when specialised to nineteen leaves per centre.\nAmir Khamseh 与 Mohammad Hassan Safareh 提出剩余平衡情形的取等问题。Trureturing 的定理在树阶构造了避免染色，专门化到每侧十九叶便给出否定答案。"
+      },
+      "reading": {
+        "en": {
+          "statement": "Does $R_2^3(D(19,19))=40$ hold? Prove or disprove the equivalent assertion that for every three-colouring of the edges of $K_{40}$ there is a copy of $D(19,19)$ and a colour that is absent from every edge of that copy.",
+          "title": "Ramsey equality for the balanced double star with nineteen leaves at each centre",
+          "value": "This settles the nineteen-leaf branch by deciding whether forty host vertices force a copy of the balanced double star that omits a colour in every three-colouring."
+        },
+        "zh": {
+          "statement": "$R_2^3(D(19,19))=40$ 是否成立？请证明或否证以下等价命题。对于完全图 $K_{40}$ 的每一种边三染色，都存在一个 $D(19,19)$ 副本和一种颜色，使该副本的所有边都避开这种颜色。",
+          "title": "两侧各十九叶的平衡双星是否达到拉姆齐数的树阶下界",
+          "value": "本题判定四十个顶点是否足以保证每种边三染色都含有一个避色的平衡双星副本，其中双星两侧各有十九个叶子。"
+        }
+      }
+    }
+  }
 }
